@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qismul Hafidhat — Qur'an Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0F2B1E;
+    --navy-mid:#1C4A32;
+    --navy-line: rgba(201,162,39,0.18);
+    --gold:#C9A227;
+    --gold-soft:#E8D9A0;
+    --ivory:#F7F2E7;
+    --ivory-dim:#EDE5D3;
+    --ink:#1C1C1C;
+    --ink-soft:#4A4638;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Lora',serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    margin:0;
+  }
+  .arabic{ font-family:'Amiri',serif; direction:rtl; }
+  .label{
+    font-family:'Inter',sans-serif;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy-deep);
+    border-bottom:1px solid var(--navy-line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{ width:34px; height:34px; flex-shrink:0; }
+  .brand-text{ color:var(--ivory); }
+  .brand-text .en{ font-family:'Amiri',serif; font-size:1.15rem; font-weight:700; letter-spacing:0.01em; }
+  .brand-text .ar{ font-family:'Amiri',serif; font-size:0.8rem; color:var(--gold-soft); direction:rtl; }
+  nav ul{
+    list-style:none; display:flex; gap:30px; margin:0; padding:0;
+    font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:500;
+  }
+  nav ul li a{
+    color:var(--ivory-dim); position:relative; padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav ul li a:hover, nav ul li a:focus-visible{ color:var(--gold-soft); }
+  nav ul li a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background:var(--gold); transition:width .25s ease;
+  }
+  nav ul li a:hover::after{ width:100%; }
+  @media (max-width:760px){ nav ul{ display:none; } }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 70% 20%, #1F5C3E 0%, var(--navy-deep) 60%);
+    overflow:hidden;
+    padding:100px 28px 120px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--navy-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--navy-line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 75%);
+    pointer-events:none;
+  }
+  .star-orbit{
+    position:absolute; right:-120px; top:-80px; width:520px; height:520px;
+    opacity:0.9;
+    animation:spin 90s linear infinite;
+  }
+  @media (prefers-reduced-motion:reduce){ .star-orbit{ animation:none; } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hero-inner{
+    position:relative; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; } .star-orbit{ display:none; } }
+
+  .eyebrow{ color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold); display:inline-block; }
+
+  .hero h1{
+    color:var(--ivory); font-size:clamp(2.2rem, 4.4vw, 3.4rem); line-height:1.15;
+  }
+  .hero h1 span{ color:var(--gold-soft); font-style:italic; }
+  .hero p.sub{
+    color:#C9D6CC; font-family:'Inter',sans-serif; font-weight:400; font-size:1.02rem;
+    max-width:46ch; margin-top:20px;
+  }
+  .hero-cta{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.88rem;
+    padding:13px 26px; border-radius:2px; display:inline-block;
+    transition:all .25s ease; border:1px solid transparent;
+  }
+  .btn-gold{ background:var(--gold); color:var(--navy-deep); }
+  .btn-gold:hover{ background:var(--gold-soft); }
+  .btn-outline{ border-color:rgba(232,217,160,0.4); color:var(--ivory); }
+  .btn-outline:hover{ border-color:var(--gold); color:var(--gold-soft); }
+
+  /* verse ribbon */
+  .verse-card{
+    background:rgba(19,42,77,0.6);
+    border:1px solid var(--navy-line);
+    border-radius:4px; padding:30px 26px;
+    backdrop-filter:blur(4px);
+  }
+  .verse-card .label{ color:var(--gold); margin-bottom:14px; }
+  .verse-ar{
+    color:var(--ivory); font-size:1.5rem; line-height:2; text-align:right; direction:rtl;
+  }
+  .verse-en{
+    color:#BFCCC0; font-family:'Inter',sans-serif; font-size:0.85rem; margin-top:14px; font-style:italic;
+  }
+  .verse-ref{ color:var(--gold-soft); font-family:'Inter',sans-serif; font-size:0.78rem; margin-top:10px; letter-spacing:0.05em; }
+
+  /* ===== Section shell ===== */
+  section{ padding:90px 28px; }
+  .section-inner{ max-width:1180px; margin:0 auto; }
+  .section-head{ max-width:60ch; margin-bottom:56px; }
+  .section-head .label{ color:var(--gold); margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); color:var(--navy-deep); }
+  .section-head p{ color:var(--ink-soft); font-family:'Inter',sans-serif; margin-top:14px; font-size:0.98rem; }
+
+  /* ===== Pillars ===== */
+  .pillars{ background:var(--ivory); }
+  .pillar-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  @media (max-width:900px){ .pillar-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .pillar-grid{ grid-template-columns:1fr; } }
+  .pillar-card{
+    background:var(--navy-deep); padding:38px 26px; border-radius:4px;
+    position:relative; overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .pillar-card:hover{ transform:translateY(-6px); }
+  .pillar-card .medallion{ width:46px; height:46px; margin-bottom:22px; }
+  .pillar-card h3{ color:var(--ivory); font-size:1.25rem; margin-bottom:10px; }
+  .pillar-card p{ color:#A9BBAE; font-family:'Inter',sans-serif; font-size:0.85rem; line-height:1.65; }
+  .pillar-card .go{
+    display:inline-flex; align-items:center; gap:6px; margin-top:20px;
+    color:var(--gold-soft); font-family:'Inter',sans-serif; font-size:0.8rem; font-weight:600;
+  }
+  .pillar-card .go svg{ width:14px; height:14px; transition:transform .25s ease; }
+  .pillar-card:hover .go svg{ transform:translateX(4px); }
+
+  /* ===== Featured articles ===== */
+  .articles{ background:var(--ivory-dim); }
+  .article-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:26px;
+  }
+  @media (max-width:900px){ .article-grid{ grid-template-columns:1fr; } }
+  .article-card{
+    background:var(--ivory); border:1px solid rgba(10,27,51,0.08);
+    padding:0; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .article-card .thumb{
+    height:170px; background:linear-gradient(135deg,var(--navy-mid),var(--navy-deep));
+    position:relative;
+  }
+  .article-card.featured .thumb{ height:260px; }
+  .article-card .thumb svg{ position:absolute; inset:0; margin:auto; opacity:0.5; }
+  .article-body{ padding:26px; flex:1; display:flex; flex-direction:column; }
+  .tag{
+    font-family:'Inter',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:12px;
+  }
+  .article-body h3{ font-size:1.15rem; color:var(--navy-deep); line-height:1.35; }
+  .article-card.featured h3{ font-size:1.5rem; }
+  .article-body p{ color:var(--ink-soft); font-family:'Inter',sans-serif; font-size:0.87rem; margin-top:12px; flex:1; }
+  .meta{ font-family:'Inter',sans-serif; font-size:0.76rem; color:#8A8470; margin-top:18px; }
+
+  /* ===== About ===== */
+  .about{ background:var(--navy-deep); color:var(--ivory); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; } }
+  .about h2{ color:var(--ivory); font-size:clamp(1.7rem,3vw,2.3rem); }
+  .about .label{ color:var(--gold); margin-bottom:14px; }
+  .about p{ color:#C9D6CC; font-family:'Inter',sans-serif; font-size:0.98rem; margin-top:18px; }
+  .about-stats{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--navy-line); border:1px solid var(--navy-line); }
+  .stat{ background:var(--navy-deep); padding:28px 24px; }
+  .stat .num{ font-family:'Amiri',serif; font-size:2.1rem; color:var(--gold-soft); }
+  .stat .cap{ font-family:'Inter',sans-serif; font-size:0.78rem; color:#94A89A; margin-top:6px; }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--navy-deep); border-top:1px solid var(--navy-line); padding:44px 28px 30px; }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+  .footer-inner .brand-text .en{ font-size:1rem; }
+  .footer-links{ display:flex; gap:26px; font-family:'Inter',sans-serif; font-size:0.82rem; color:#94A89A; flex-wrap:wrap; }
+  .footer-note{ font-family:'Inter',sans-serif; font-size:0.76rem; color:#6E8577; margin-top:26px; max-width:1180px; margin-left:auto; margin-right:auto; padding-top:20px; border-top:1px solid var(--navy-line); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100"><g fill="none" stroke="#C9A227" stroke-width="2.5"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39"/></g></svg>
+      <div class="brand-text">
+        <div class="en">Qismul Hafidhat</div>
+        <div class="ar">قسم الحافظات</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#pillars">Learn</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="star-orbit" viewBox="0 0 200 200">
+    <g fill="none" stroke="#C9A227" stroke-width="0.6" opacity="0.55">
+      <polygon points="100,10 122,78 193,78 135,120 157,188 100,146 43,188 65,120 7,78 78,78"/>
+      <circle cx="100" cy="100" r="92"/>
+      <circle cx="100" cy="100" r="70"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow label" style="color:var(--gold);">Qismul Hafidhat &middot; Media Committee</div>
+      <h1>A home for <span>hifz</span>, tajweed &amp; the words we carry</h1>
+      <p class="sub">Guides, reflections, and resources for memorizing, reciting, and living with the Qur'an — built by and for the women of Qismul Hafidhat.</p>
+      <div class="hero-cta">
+        <a href="#pillars" class="btn btn-gold">Start learning</a>
+        <a href="#articles" class="btn btn-outline">Read the latest</a>
+      </div>
+    </div>
+    <div class="verse-card">
+      <div class="label">Verse of the day</div>
+      <div class="verse-ar">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</div>
+      <div class="verse-en">"Indeed, it is We who sent down the Reminder, and indeed, We will be its guardian."</div>
+      <div class="verse-ref">Surah Al-Hijr &middot; 15:9</div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="pillars">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="label">What we cover</div>
+      <h2>Four paths, one Book</h2>
+      <p>Every piece on this hub sits under one of these pillars — pick the one that meets you where you are.</p>
+    </div>
+    <div class="pillar-grid">
+
+      <a href="#" class="pillar-card">
+        <svg class="medallion" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#C9A227" stroke-width="3"/></svg>
+        <h3>Hifz</h3>
+        <p>Memorization plans, muraja'ah routines, and methods for retaining what you've learned for life.</p>
+        <span class="go">Explore Hifz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#" class="pillar-card">
+        <svg class="medallion" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#C9A227" stroke-width="3"/></svg>
+        <h3>Tajweed</h3>
+        <p>Articulation points, rules of recitation, and audio-guided drills to refine how you recite.</p>
+        <span class="go">Explore Tajweed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#" class="pillar-card">
+        <svg class="medallion" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#C9A227" stroke-width="3"/></svg>
+        <h3>Tafsir</h3>
+        <p>Verse-by-verse reflections and context drawn from classical and contemporary commentary.</p>
+        <span class="go">Explore Tafsir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a href="#" class="pillar-card">
+        <svg class="medallion" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#C9A227" stroke-width="3"/></svg>
+        <h3>Articles</h3>
+        <p>Community stories, event recaps, and reflections from the huffaz of Bangsamoro.</p>
+        <span class="go">Read Articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="articles" id="articles">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="label">Featured</div>
+      <h2>Latest from the hub</h2>
+    </div>
+    <div class="article-grid">
+      <a href="#" class="article-card featured">
+        <div class="thumb"><svg width="70" height="70" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#E8D9A0" stroke-width="2.5"/></svg></div>
+        <div class="article-body">
+          <div class="tag">Hifz</div>
+          <h3>Building a muraja'ah routine that actually sticks</h3>
+          <p>A practical weekly review structure for huffaz balancing memorization with school, work, and family.</p>
+          <div class="meta">6 min read &middot; Qismul Hafidhat</div>
+        </div>
+      </a>
+      <a href="#" class="article-card">
+        <div class="thumb"><svg width="50" height="50" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#E8D9A0" stroke-width="2.5"/></svg></div>
+        <div class="article-body">
+          <div class="tag">Tajweed</div>
+          <h3>The five points of articulation, explained simply</h3>
+          <p>Where each Arabic letter is produced in the mouth — with beginner-friendly comparisons.</p>
+          <div class="meta">4 min read</div>
+        </div>
+      </a>
+      <a href="#" class="article-card">
+        <div class="thumb"><svg width="50" height="50" viewBox="0 0 100 100"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39" fill="none" stroke="#E8D9A0" stroke-width="2.5"/></svg></div>
+        <div class="article-body">
+          <div class="tag">Tafsir</div>
+          <h3>What Surah Al-Hijr 15:9 means for the huffaz</h3>
+          <p>Reflecting on the promise of preservation — and our role in carrying it forward.</p>
+          <div class="meta">5 min read</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner about-grid">
+    <div>
+      <div class="label">Who we are</div>
+      <h2>Qismul Hafidhat</h2>
+      <p>The Women's Qur'an Memorization Division of Jumeyyatul Huffaz Bil Filibeen Inc. — a community of huffaz across the Bangsamoro region, learning, reciting, and teaching the Qur'an together.</p>
+      <p>This hub is built and maintained by the I'Laam Media Committee, under Panyard Production, to document our journey and pass on what we learn.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="num">حلقة</div><div class="cap">Al-Shatby Quranic Learning Circle</div></div>
+      <div class="stat"><div class="num">4</div><div class="cap">Content pillars</div></div>
+      <div class="stat"><div class="num">12</div><div class="cap">Provinces reached</div></div>
+      <div class="stat"><div class="num">2026</div><div class="cap">Hub launch year</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100"><g fill="none" stroke="#C9A227" stroke-width="2.5"><polygon points="50,6 61,39 96,39 68,59 79,92 50,72 21,92 32,59 4,39 39,39"/></g></svg>
+      <div class="brand-text">
+        <div class="en">Qismul Hafidhat</div>
+        <div class="ar">قسم الحافظات</div>
+      </div>
+    </a>
+    <div class="footer-links">
+      <a href="#pillars">Learn</a>
+      <a href="#articles">Articles</a>
+      <a href="#about">About</a>
+      <a href="#">I'Laam Media Committee</a>
+    </div>
+  </div>
+  <div class="footer-note">© 2026 Qismul Hafidhat — Jumeyyatul Huffaz Bil Filibeen Inc. Content produced by the I'Laam Media Committee, Panyard Production.</div>
+</footer>
+
+</body>
+</html>
